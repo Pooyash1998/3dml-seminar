@@ -106,4 +106,6 @@ The raw photos, videos and depth scans are not included (size and privacy), so t
 - Code and model weights: [naver/dust3r](https://github.com/naver/dust3r), licensed CC BY-NC-SA 4.0 (non-commercial).
 - Baseline: [COLMAP](https://colmap.github.io) via pycolmap.
 
-All photos, videos, renders and the report text are my own.
+## License
+
+All rights reserved. The report, all photos, videos, renders and GIFs, and my own code are mine and may not be copied or reused without permission. See [LICENSE](LICENSE). The DUSt3R submodule keeps its own CC BY-NC-SA 4.0 license.
