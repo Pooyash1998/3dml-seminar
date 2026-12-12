@@ -1,0 +1,20 @@
+photos-open | complete | FAILED (see outputs/own/photos-open/log.txt)
+photos-closed | complete | 4 images, 12 pairs | inference 6.1s | alignment 12.7s | total 21.8s
+photos-all | complete | FAILED (see outputs/own/photos-all/log.txt)
+1549_room-open-land | swin-6 | 26 images, 312 pairs | inference 120.6s | alignment 193.8s | total 322.1s
+1548_room-closed-land | swin-6 | 26 images, 312 pairs | inference 120.4s | alignment 197.3s | total 325.0s
+1544_table-chair-land | swin-6 | 26 images, 312 pairs | inference 116.7s | alignment 193.2s | total 317.4s
+1542_chair-land | swin-6 | 26 images, 312 pairs | inference 123.6s | alignment 194.4s | total 325.7s
+1545_table-land | swin-6 | 26 images, 312 pairs | inference 128.3s | alignment 197.7s | total 336.1s
+1547_room-closed-land2 | swin-6 | 26 images, 312 pairs | inference 139.3s | alignment 202.3s | total 349.1s
+1541_chair-port-long | swin-6 | 26 images, 312 pairs | inference 136.8s | alignment 207.4s | total 352.1s
+1543_table-chair-port | swin-6 | 26 images, 312 pairs | inference 124.2s | alignment 196.7s | total 328.4s
+1546_table-port | swin-6 | 26 images, 312 pairs | inference 123.3s | alignment 197.9s | total 328.7s
+1539_chair-port-a | swin-6 | 26 images, 312 pairs | inference 123.6s | alignment 196.7s | total 327.9s
+1540_chair-port-b | swin-6 | 26 images, 312 pairs | inference 122.3s | alignment 198.8s | total 329.0s
+1550_room-open-port | swin-6 | 26 images, 312 pairs | inference 159.2s | alignment 317.7s | total 485.4s
+photos-open | complete | 6 images, 30 pairs | inference 26.3s | alignment 31.2s | total 63.1s
+photos-all | complete | 10 images, 90 pairs | inference 55.5s | alignment 78.0s | total 141.4s
+1551_corridor-port | swin-6-noncyclic | 26 images, 270 pairs | inference 125.8s | alignment 171.9s | total 306.9s
+1552_openoffice-port | swin-6-noncyclic | 26 images, 270 pairs | inference 119.8s | alignment 172.9s | total 333.8s
+REST DONE

@@ -1,0 +1,35 @@
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage{times}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{enc}{HTML}{D6E4F5}
+\definecolor{dec}{HTML}{FBE0C8}
+\definecolor{head}{HTML}{E6E6E6}
+\definecolor{acc}{HTML}{E8730C}
+\begin{document}
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=black!60, rounded corners=1.5pt, minimum height=4.6mm, inner sep=1.5pt, align=center},
+  img/.style={draw=black!60, minimum width=4.6mm, minimum height=4.6mm, inner sep=0pt},
+  arr/.style={-{Latex[length=1.4mm]}, black!70, line width=0.4pt},
+  node distance=3.2mm
+]
+\node[img] (i1) {$I^1$};
+\node[box, fill=enc, right=of i1, minimum width=10mm] (e1) {Encoder};
+\node[box, fill=dec, right=6.5mm of e1, minimum width=11mm] (d1) {Decoder 1};
+\node[box, fill=head, right=of d1, minimum width=9mm] (h1) {DPT head};
+\node[right=of h1, anchor=west] (o1) {$X^{1,1}, C^{1,1}$};
+
+\node[img, below=4.2mm of i1] (i2) {$I^2$};
+\node[box, fill=enc, right=of i2, minimum width=10mm] (e2) {Encoder};
+\node[box, fill=dec, right=6.5mm of e2, minimum width=11mm] (d2) {Decoder 2};
+\node[box, fill=head, right=of d2, minimum width=9mm] (h2) {DPT head};
+\node[right=of h2, anchor=west] (o2) {$X^{2,1}, C^{2,1}$};
+
+\foreach \a/\b in {i1/e1,d1/h1,h1/o1,i2/e2,d2/h2,h2/o2} \draw[arr] (\a) -- (\b);
+\draw[arr] (e1) -- node[above, inner sep=1pt] {$F^1$} (d1);
+\draw[arr] (e2) -- node[below, inner sep=1pt] {$F^2$} (d2);
+
+\draw[black!50, dashed, line width=0.4pt] (e1) -- node[right, inner sep=1.5pt, font=\tiny, text=black!70] {shared} (e2);
+\draw[{Latex[length=1.2mm]}-{Latex[length=1.2mm]}, acc, line width=0.6pt] (d1) -- node[right, inner sep=1.5pt, font=\tiny, text=acc] {cross-attn} (d2);
+\end{tikzpicture}
+\end{document}

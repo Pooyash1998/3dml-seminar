@@ -1,0 +1,208 @@
+\begin{thebibliography}{30}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aan{\ae}s et~al.(2016)Aan{\ae}s, Jensen, Vogiatzis, Tola, and
+  Dahl]{aanaes2016dtu}
+Henrik Aan{\ae}s, Rasmus~Ramsb{\o}l Jensen, George Vogiatzis, Engin Tola, and
+  Anders~Bjorholm Dahl.
+\newblock Large-scale data for multiple-view stereopsis.
+\newblock \emph{IJCV}, 120\penalty0 (2):\penalty0 153--168, 2016.
+
+\bibitem[Brachmann et~al.(2017)Brachmann, Krull, Nowozin, Shotton, Michel,
+  Gumhold, and Rother]{brachmann2017dsac}
+Eric Brachmann, Alexander Krull, Sebastian Nowozin, Jamie Shotton, Frank
+  Michel, Stefan Gumhold, and Carsten Rother.
+\newblock {DSAC} -- differentiable {RANSAC} for camera localization.
+\newblock In \emph{CVPR}, 2017.
+
+\bibitem[Burzio et~al.(2026)Burzio, Fischer, Elflein, Zhou, de~Lutio, Ren,
+  Huang, Huang, Pollefeys, Leal-Taix{\'e}, Gojcic, and
+  Turki]{burzio2026dejaview}
+Alessandro Burzio, Tobias Fischer, Sven Elflein, Qunjie Zhou, Riccardo de
+  Lutio, Jiawei Ren, Jiahui Huang, Shengyu Huang, Marc Pollefeys, Laura
+  Leal-Taix{\'e}, Zan Gojcic, and Haithem Turki.
+\newblock D{\'e}j{\`a} {View}: Looping transformers for multi-view {3D}
+  reconstruction.
+\newblock arXiv:2605.30215, 2026.
+
+\bibitem[DeTone et~al.(2018)DeTone, Malisiewicz, and
+  Rabinovich]{detone2018superpoint}
+Daniel DeTone, Tomasz Malisiewicz, and Andrew Rabinovich.
+\newblock {SuperPoint}: Self-supervised interest point detection and
+  description.
+\newblock In \emph{CVPRW}, 2018.
+
+\bibitem[Dosovitskiy et~al.(2021)Dosovitskiy, Beyer, Kolesnikov, Weissenborn,
+  Zhai, Unterthiner, Dehghani, Minderer, Heigold, Gelly, Uszkoreit, and
+  Houlsby]{dosovitskiy2021vit}
+Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn,
+  Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg
+  Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby.
+\newblock An image is worth 16x16 words: Transformers for image recognition at
+  scale.
+\newblock In \emph{ICLR}, 2021.
+
+\bibitem[Fischler and Bolles(1981)]{fischler1981ransac}
+Martin~A. Fischler and Robert~C. Bolles.
+\newblock Random sample consensus: A paradigm for model fitting with
+  applications to image analysis and automated cartography.
+\newblock \emph{Communications of the ACM}, 24\penalty0 (6):\penalty0 381--395,
+  1981.
+
+\bibitem[Kerbl et~al.(2023)Kerbl, Kopanas, Leimk{\"u}hler, and
+  Drettakis]{kerbl20233dgs}
+Bernhard Kerbl, Georgios Kopanas, Thomas Leimk{\"u}hler, and George Drettakis.
+\newblock {3D} {Gaussian} splatting for real-time radiance field rendering.
+\newblock \emph{ACM TOG}, 42\penalty0 (4), 2023.
+
+\bibitem[Kingma and Ba(2015)]{kingma2015adam}
+Diederik~P. Kingma and Jimmy Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock In \emph{ICLR}, 2015.
+
+\bibitem[Leroy et~al.(2024)Leroy, Cabon, and Revaud]{leroy2024mast3r}
+Vincent Leroy, Yohann Cabon, and J{\'e}r{\^o}me Revaud.
+\newblock Grounding image matching in {3D} with {MASt3R}.
+\newblock In \emph{ECCV}, 2024.
+
+\bibitem[Lowe(2004)]{lowe2004sift}
+David~G. Lowe.
+\newblock Distinctive image features from scale-invariant keypoints.
+\newblock \emph{IJCV}, 60\penalty0 (2):\penalty0 91--110, 2004.
+
+\bibitem[Mildenhall et~al.(2020)Mildenhall, Srinivasan, Tancik, Barron,
+  Ramamoorthi, and Ng]{mildenhall2020nerf}
+Ben Mildenhall, Pratul~P. Srinivasan, Matthew Tancik, Jonathan~T. Barron, Ravi
+  Ramamoorthi, and Ren Ng.
+\newblock {NeRF}: Representing scenes as neural radiance fields for view
+  synthesis.
+\newblock In \emph{ECCV}, 2020.
+
+\bibitem[Paul et~al.(2026)Paul, Kaushik, and Yuille]{paul2026onescene}
+Soumava Paul, Prakhar Kaushik, and Alan Yuille.
+\newblock Can these views be one scene? {E}valuating multiview {3D} consistency
+  when {3D} foundation models hallucinate.
+\newblock arXiv:2605.18754, 2026.
+
+\bibitem[Ranftl et~al.(2021)Ranftl, Bochkovskiy, and Koltun]{ranftl2021dpt}
+Ren{\'e} Ranftl, Alexey Bochkovskiy, and Vladlen Koltun.
+\newblock Vision transformers for dense prediction.
+\newblock In \emph{ICCV}, 2021.
+
+\bibitem[Rusinkiewicz(2019)]{rusinkiewicz2019icp}
+Szymon Rusinkiewicz.
+\newblock A symmetric objective function for {ICP}.
+\newblock \emph{ACM TOG}, 38\penalty0 (4), 2019.
+
+\bibitem[Sarlin et~al.(2020)Sarlin, DeTone, Malisiewicz, and
+  Rabinovich]{sarlin2020superglue}
+Paul-Edouard Sarlin, Daniel DeTone, Tomasz Malisiewicz, and Andrew Rabinovich.
+\newblock {SuperGlue}: Learning feature matching with graph neural networks.
+\newblock In \emph{CVPR}, pages 4938--4947, 2020.
+
+\bibitem[Sch{\"o}nberger and Frahm(2016)]{schonberger2016sfm}
+Johannes~L. Sch{\"o}nberger and Jan-Michael Frahm.
+\newblock Structure-from-motion revisited.
+\newblock In \emph{CVPR}, pages 4104--4113, 2016.
+
+\bibitem[Sch{\"o}nberger et~al.(2016)Sch{\"o}nberger, Zheng, Pollefeys, and
+  Frahm]{schonberger2016mvs}
+Johannes~L. Sch{\"o}nberger, Enliang Zheng, Marc Pollefeys, and Jan-Michael
+  Frahm.
+\newblock Pixelwise view selection for unstructured multi-view stereo.
+\newblock In \emph{ECCV}, pages 501--518, 2016.
+
+\bibitem[Schr{\"o}ppel et~al.(2022)Schr{\"o}ppel, Bechtold, Amiranashvili, and
+  Brox]{schroppel2022rmvd}
+Philipp Schr{\"o}ppel, Jan Bechtold, Artemij Amiranashvili, and Thomas Brox.
+\newblock A benchmark and a baseline for robust multi-view depth estimation.
+\newblock In \emph{3DV}, 2022.
+
+\bibitem[Teed and Deng(2020)]{teed2020deepv2d}
+Zachary Teed and Jia Deng.
+\newblock {DeepV2D}: Video to depth with differentiable structure from motion.
+\newblock In \emph{ICLR}, 2020.
+
+\bibitem[Triggs et~al.(2000)Triggs, McLauchlan, Hartley, and
+  Fitzgibbon]{triggs2000bundle}
+Bill Triggs, Philip~F. McLauchlan, Richard~I. Hartley, and Andrew~W.
+  Fitzgibbon.
+\newblock Bundle adjustment -- a modern synthesis.
+\newblock In \emph{Vision Algorithms: Theory and Practice}, pages 298--372.
+  Springer, 2000.
+
+\bibitem[Wang et~al.(2023)Wang, Rupprecht, and Novotny]{wang2023posediffusion}
+Jianyuan Wang, Christian Rupprecht, and David Novotny.
+\newblock {PoseDiffusion}: Solving pose estimation via diffusion-aided bundle
+  adjustment.
+\newblock In \emph{ICCV}, 2023.
+
+\bibitem[Wang et~al.(2025)Wang, Chen, Karaev, Vedaldi, Rupprecht, and
+  Novotny]{wang2025vggt}
+Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian
+  Rupprecht, and David Novotny.
+\newblock {VGGT}: Visual geometry grounded transformer.
+\newblock In \emph{CVPR}, 2025.
+
+\bibitem[Wang et~al.(2024)Wang, Leroy, Cabon, Chidlovskii, and
+  Revaud]{wang2024dust3r}
+Shuzhe Wang, Vincent Leroy, Yohann Cabon, Boris Chidlovskii, and Jerome Revaud.
+\newblock {DUSt3R}: Geometric {3D} vision made easy.
+\newblock In \emph{CVPR}, pages 20697--20709, 2024.
+
+\bibitem[Wang et~al.(2026)Wang, Zhou, Zhu, Chang, Zhou, Li, Chen, Pang, Shen,
+  and He]{wang2025pi3}
+Yifan Wang, Jianjun Zhou, Haoyi Zhu, Wenzheng Chang, Yang Zhou, Zizun Li, Junyi
+  Chen, Jiangmiao Pang, Chunhua Shen, and Tong He.
+\newblock $\pi^3$: Permutation-equivariant visual geometry learning.
+\newblock In \emph{ICLR}, 2026.
+
+\bibitem[Weinzaepfel et~al.(2022)Weinzaepfel, Leroy, Lucas, Br{\'e}gier, Cabon,
+  Arora, Antsfeld, Chidlovskii, Csurka, and Revaud]{weinzaepfel2022croco}
+Philippe Weinzaepfel, Vincent Leroy, Thomas Lucas, Romain Br{\'e}gier, Yohann
+  Cabon, Vaibhav Arora, Leonid Antsfeld, Boris Chidlovskii, Gabriela Csurka,
+  and J{\'e}r{\^o}me Revaud.
+\newblock {CroCo}: Self-supervised pre-training for {3D} vision tasks by
+  cross-view completion.
+\newblock In \emph{NeurIPS}, 2022.
+
+\bibitem[Weinzaepfel et~al.(2023)Weinzaepfel, Lucas, Leroy, Cabon, Arora,
+  Br{\'e}gier, Csurka, Antsfeld, Chidlovskii, and
+  Revaud]{weinzaepfel2023crocov2}
+Philippe Weinzaepfel, Thomas Lucas, Vincent Leroy, Yohann Cabon, Vaibhav Arora,
+  Romain Br{\'e}gier, Gabriela Csurka, Leonid Antsfeld, Boris Chidlovskii, and
+  J{\'e}r{\^o}me Revaud.
+\newblock {CroCo} v2: Improved cross-view completion pre-training for stereo
+  matching and optical flow.
+\newblock In \emph{ICCV}, 2023.
+
+\bibitem[Yang et~al.(2025)Yang, Sax, Liang, Henaff, Tang, Cao, Chai, Meier, and
+  Feiszli]{yang2025fast3r}
+Jianing Yang, Alexander Sax, Kevin~J. Liang, Mikael Henaff, Hao Tang, Ang Cao,
+  Joyce Chai, Franziska Meier, and Matt Feiszli.
+\newblock {Fast3R}: Towards {3D} reconstruction of 1000+ images in one forward
+  pass.
+\newblock In \emph{CVPR}, 2025.
+
+\bibitem[Yao et~al.(2018)Yao, Luo, Li, Fang, and Quan]{yao2018mvsnet}
+Yao Yao, Zixin Luo, Shiwei Li, Tian Fang, and Long Quan.
+\newblock {MVSNet}: Depth inference for unstructured multi-view stereo.
+\newblock In \emph{ECCV}, 2018.
+
+\bibitem[Zhang et~al.(2023)Zhang, Peng, Hu, and Wang]{zhang2023geomvsnet}
+Zhe Zhang, Rui Peng, Yuxi Hu, and Ronggang Wang.
+\newblock {GeoMVSNet}: Learning multi-view stereo with geometry perception.
+\newblock In \emph{CVPR}, pages 21508--21518, 2023.
+
+\bibitem[Zhou et~al.(2018)Zhou, Tucker, Flynn, Fyffe, and
+  Snavely]{zhou2018re10k}
+Tinghui Zhou, Richard Tucker, John Flynn, Graham Fyffe, and Noah Snavely.
+\newblock Stereo magnification: Learning view synthesis using multiplane
+  images.
+\newblock \emph{ACM TOG}, 37\penalty0 (4), 2018.
+
+\end{thebibliography}

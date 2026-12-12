@@ -1,0 +1,29 @@
+\section{Experiments}
+\label{sec:experiments}
+The training data consists of 8 datasets with 8.5M pairs in total~\cite{wang2024dust3r}. In each epoch, the same number of pairs is randomly sampled from each dataset to avoid the domination of one. The training itself is done in 3 stages. Stage 1 starts with a lower resolution of $224\times224$ and a simple linear output head, mainly to reduce the training cost. In Stage 2, the input resolution is increased to 512 pixels on the wider side, and images are cropped and resized to 5 different aspect ratios so the network can learn to handle different image shapes. Stage 3 then swaps the linear head for a DPT head. At the beginning of the training, the weights of all encoder and decoder blocks are initialized from pretrained CroCo.
+
+The paper evaluates 5 tasks in a zero-shot manner: visual localization, multi-view pose, monocular depth, multi-view depth and 3D reconstruction on DTU~\cite{aanaes2016dtu}. As shown in \cref{tab:main}, the clearest win is on multi-view pose estimation, where DUSt3R beats every baseline that was not trained on RealEstate10K~\cite{zhou2018re10k} (67.7 vs 49.4 mAA@30). On the Robust MVD benchmark~\cite{schroppel2022rmvd}, DUSt3R comes close to methods that are given the ground-truth poses, even though it uses no poses itself, but COLMAP still reaches a higher $\tau$. On the other tasks, it is not a clear winner but still competitive, except for 3D reconstruction on DTU, where it is about $5.9\times$ worse than the best specialized method, GeoMVSNet~\cite{zhang2023geomvsnet}. This gap is partly expected, because, as the authors note, GeoMVSNet uses the ground-truth poses and is trained on DTU.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lllrr@{}}
+    \toprule
+    Task & Data & Metric & Best baseline & DUSt3R \\
+    \midrule
+    Visual loc. & 7Scenes & cm/$^\circ$ $\downarrow$ & HLoc 3.4/1.07 & 4.3/1.37 \\
+    MV pose & RE10K & mAA@30 $\uparrow$ & PixSfM 49.4 & \textbf{67.7} \\
+    MV pose & CO3Dv2$^\dagger$ & mAA@30 $\uparrow$ & PoseDiff. 66.5 & \textbf{76.7} \\
+    Mono depth & NYUv2 & Rel $\downarrow$ & DPT-BEiT$^\ast$ 5.40 & 6.50 \\
+    MV depth & RMVD & Rel $\downarrow$ / $\tau$ $\uparrow$ & COLMAP$^\ddagger$ 9.3/67.8 & \textbf{4.73}/64.5 \\
+    3D recon. & DTU & Overall $\downarrow$ & GeoMVSNet 0.295 & 1.741 \\
+    \bottomrule
+  \end{tabular}
+  \caption{DUSt3R vs.\ the best baseline per task, from~\cite{wang2024dust3r}. mAA@30: pose accuracy. Rel: relative depth error. $\tau$: share of pixels with small depth error. Overall: DTU error in mm. 7Scenes: median error, averaged over scenes. $^\dagger$Partly in training data. $^\ast$Supervised. $^\ddagger$Uses GT poses.}
+  \label{tab:main}
+\end{table}
+
+The role of CroCo pretraining should not be underestimated: in the ablation studies~\cite{wang2024dust3r}, the authors report that the same model trained without CroCo performs clearly worse on all tasks, and that increasing the input resolution also improves the results consistently. The effect of the DPT head on its own is not isolated, since it is added together with an extra training stage.
+
+To further examine the performance of DUSt3R in action, I ran it on some photos and videos captured in an office room and of ordinary objects in it, like chairs and tables (see \cref{sec:app-setup}). In a sparse-view sweep, DUSt3R managed to register all views down to 2 with a 1.9$^\circ$ pose error, while COLMAP registered all views only at 12 inputs. This indicates the robustness of DUSt3R in implicitly learning the correspondences even in sparse views. In another comparison against a depth-sensor scan of a chair, DUSt3R managed to capture the geometry well, with a median accuracy of 0.89\,cm and a completeness of 0.57\,cm after aligning it to the scan. Together with further experiments (see \cref{sec:app-results}), these results are used as evidence in the following section.

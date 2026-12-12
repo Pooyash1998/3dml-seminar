@@ -1,0 +1,56 @@
+%% Additional packages and helper macros for the report.
+%% cvpr.sty already loads: graphicx, amsmath, amssymb, booktabs, natbib,
+%% caption, subcaption, cleveref, enumitem. hyperref is loaded last from main.tex.
+
+%% ----- Enabled by default (small, broadly useful) -----
+
+\graphicspath{{figures/}}
+
+% Better justification and fewer overfull boxes.
+\usepackage{microtype}
+
+% Strict superset of amsmath: \DeclareMathOperator*, \coloneqq, paired
+% delimiters, matrix variants, etc.
+\usepackage{mathtools}
+
+% Bold math symbols: $\bm{x}$, $\bm{\theta}$. Common in ML notation.
+\usepackage{bm}
+
+%% ----- Available, uncomment if you need them -----
+
+% Number formatting / column alignment in results tables.
+% \usepackage{siunitx}
+
+% Tables with cells spanning multiple rows or with multi-line content.
+% \usepackage{multirow}
+% \usepackage{makecell}
+
+% Tables that auto-fill column width (\begin{tabularx}{\linewidth}{...}).
+% \usepackage{tabularx}
+
+% Pseudo-code blocks (handy when describing an algorithm).
+% \usepackage{algorithm}
+% \usepackage{algpseudocode}
+
+% Code listings in the appendix. Pure LaTeX -- works on Overleaf without
+% --shell-escape (unlike minted).
+% \usepackage{listings}
+
+%% ----- Inline annotations -----
+% \TODO{...} stands out; \todo{...} is a quiet red note; \red{...} is generic.
+% Comment out the \renewcommand lines below before final submission to hide
+% \TODO markers.
+\newcommand{\red}[1]{{\color{red}#1}}
+\newcommand{\todo}[1]{{\color{red}#1}}
+\newcommand{\TODO}[1]{\textbf{\color{red}[TODO: #1]}}
+% \renewcommand{\TODO}[1]{}
+% \renewcommand{\todo}[1]{#1}
+
+%% ----- Commonly used math operators (uncomment as needed) -----
+% \DeclareMathOperator*{\argmin}{arg\,min}
+% \DeclareMathOperator*{\argmax}{arg\,max}
+
+%% ----- Misc layout tweaks (uncomment if you really need them) -----
+% \renewcommand{\paragraph}[1]{\vspace{.5em}\noindent\textbf{#1.}}
+% \setlength{\abovecaptionskip}{.5em}
+\usepackage{float}

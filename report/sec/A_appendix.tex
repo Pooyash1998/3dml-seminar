@@ -1,0 +1,86 @@
+\section{Reproduction Setup}
+\label{sec:app-setup}
+All the mentioned experiments were run on an Apple M4 Pro MacBook with 48\,GB of unified memory, with DUSt3R running on the GPU via MPS. The rest of the setup is as follows:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item \textbf{Model:} the official checkpoint (ViT-Large encoder, base decoder, 512 input, DPT head), with no fine-tuning.
+  \item \textbf{Global alignment:} 300 iterations, MST initialization, cosine schedule, learning rate 0.01.
+  \item \textbf{Pair graph:} all pairs for small photo sets. For the 26-frame videos, a sliding window of 6, giving 312 pairs (counting every pair twice, since DUSt3R ran on each pair in both orders).
+  \item \textbf{Baseline:} COLMAP~\cite{schonberger2016sfm} (pycolmap 4.2.1) on the CPU.
+  \item \textbf{Data:} my own phone photos and videos of an office (chair, table, room, corridor), with 26 frames extracted per video, plus a depth-sensor scan (Face ID sensor) of the chair. All photos and videos were captured with the main camera of an iPhone 17.
+\end{itemize}
+
+\section{Additional Results}
+\label{sec:app-results}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{conf_maps}
+  \addtocounter{figure}{1}% placed before Fig. 2, keeps numbering in reading order
+  \caption{Confidence maps for a pair without overlap (top) and a related pair (bottom), on the same log scale. The minimum possible confidence is 1.}
+  \label{fig:conf}
+\end{figure*}
+
+\subsection{Sparse-view sweep}
+\label{sec:app-sweep}
+\textbf{Protocol:} $k$ evenly spaced views around the chair, with $k = 2, 3, 4, 6, 8, 12$, all picked from the 26 frames of one chair video. The reference poses are COLMAP's on all 26 frames. The error metric is the median relative rotation error over all image pairs, compared with the reference. \textbf{Results:} COLMAP registered 0, 0, 0, 4/6, 3/8 and 12/12 views in each setting, and at $k = 6$ it even split the registered views into two separate reconstructions (4 + 2 images). DUSt3R registered all views in every setting, with a median error between 1.3$^\circ$ and 3.3$^\circ$. At 2 views, the images were even 180$^\circ$ apart, and the error was still only 1.9$^\circ$ (see \cref{tab:sweep}).
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}ccccrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{COLMAP} & DUSt3R & \multicolumn{2}{c}{Runtime [s]} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){5-6}
+    $k$ & registered & error & error & COLMAP & DUSt3R \\
+    \midrule
+    2  & 0/2   & --             & 1.9$^\circ$ & 0.8 & 3.5 \\
+    3  & 0/3   & --             & 3.3$^\circ$ & 1.0 & 11.0 \\
+    4  & 0/4   & --             & 1.3$^\circ$ & 0.9 & 17.5 \\
+    6  & 4/6$^\ast$ & 1.0$^\circ$ & 1.7$^\circ$ & 1.1 & 44.6 \\
+    8  & 3/8   & 0.8$^\circ$    & 2.2$^\circ$ & 1.1 & 63.9 \\
+    12 & 12/12 & 0.1$^\circ$    & 2.0$^\circ$ & 2.1 & 154.6 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Sparse-view sweep. Error: median relative rotation error against the reference, for COLMAP only over its registered views. $^\ast$Split into two reconstructions (4 + 2 images).}
+  \label{tab:sweep}
+\end{table}
+
+\subsection{Chair vs.\ depth-sensor scan}
+\label{sec:app-chair}
+\textbf{Protocol:} the chair is masked, then aligned to the scan with symmetric ICP~\cite{rusinkiewicz2019icp} including scale. Scoring is from the seat up, because the sensor missed the base (likely outside of its range or view). Accuracy is the distance from each reconstructed point to the nearest scan point, and completeness is the distance from each scan point to the nearest reconstructed point. \textbf{Results:} accuracy median 0.89\,cm (mean 1.19\,cm), completeness median 0.57\,cm (mean 1.13\,cm), with 53\% / 78\% of the predicted points within 1\,cm / 2\,cm. It is stable ($\pm$0.01\,cm) over 5 evaluation seeds (point sampling and alignment). \Cref{fig:chair} shows the error-colored point cloud.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{chair_error}
+  \addtocounter{figure}{-2}
+  \caption{DUSt3R's chair reconstruction colored by the distance to the depth-sensor scan. Grey: not scored (below the seat).}
+  \label{fig:chair}
+  \addtocounter{figure}{1}
+\end{figure}
+
+\subsection{Runtime}
+\label{sec:app-runtime}
+In the setting described in \cref{sec:app-setup}, 26 images with 312 pairs took about 120\,s of network inference plus 195\,s of global alignment, so about 320\,s in total, whereas COLMAP took 5 to 7\,s. Both agree on the poses with a median rotation difference of about 1$^\circ$ (0.6$^\circ$ to 2.1$^\circ$ across 10 videos).
+
+\subsection{Focal length}
+\label{sec:app-focal}
+Across my runs, the estimates for the focal length of the camera were 377 to 384\,px. The actual focal length was read from the EXIF data of the photos and converted to the 512-pixel input of DUSt3R, which gives 385\,px. This indicates a decent accuracy of DUSt3R in estimating camera intrinsics, being within about 2\% of the EXIF value. This single test does not fully prove the claim, though, and needs more investigation.
+
+\section{Failure Cases}
+\label{sec:app-failures}
+
+\subsection{Unrelated pairs}
+\label{sec:app-conf}
+As stated in \cref{sec:limitations}, even for unrelated pairs that do not overlap, DUSt3R still outputs geometry, but it gives a useful hint through its confidence values. In my experiments, a photo of the office chair and a photo of the same room taken from a completely different corner gave a median confidence of only 1.5, close to the minimum possible value of 1, whereas a related pair got 11.7. \Cref{fig:conf} shows both maps side by side. Since this is a single example and the paper defines no threshold, it motivates the rejection step proposed in \cref{sec:improve}.
+
+\subsection{COLMAP failing on reflective surfaces}
+\label{sec:app-window}
+A different failure appeared in photos of the office facing the large window. Here, the problem is not the number of views. The window is both see-through and reflective, so its content shifts with the viewpoint in a way that does not match the room's geometry, while the surrounding plain white walls offer few distinctive keypoints. For one pair of photos, SIFT~\cite{lowe2004sift} still found 221 matches, but only 18 of them were geometrically consistent (\cref{fig:sift}), and COLMAP could not register these photos. This is the weak link described in \cref{sec:intro}: when matching fails, everything after it fails as well.
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{sift_window}
+  \caption{SIFT matches between two photos facing the window. Green: geometrically consistent (RANSAC on the fundamental matrix), red: inconsistent.}
+  \label{fig:sift}
+\end{figure}
+

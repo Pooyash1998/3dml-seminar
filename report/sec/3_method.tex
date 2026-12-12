@@ -1,0 +1,41 @@
+\section{Method}
+\label{sec:method}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{pipeline}
+  \caption{DUSt3R pipeline. A shared encoder embeds both images, the two decoders exchange information through cross-attention, and the heads output a pointmap and a confidence map per image, both in camera 1's frame.}
+  \label{fig:pipeline}
+\end{figure}
+DUSt3R (\cref{fig:pipeline}) begins by preparing the input RGB images $I^1, I^2$ for the network, which is built from two ViT~\cite{dosovitskiy2021vit} encoders with shared weights. The two views of the scene first get patchified into small $16\times16$-pixel patches, which allows the encoders to process them, learn the underlying latent representation of the scenes and map their details into an embedding space. Although the resolutions of the inputs can differ in practice, the authors assume they are both in $\mathbb{R}^{W\times H\times 3}$ for the sake of clarity. The encoders perform self-attention, meaning that all the patches of an image attend to the other patches within the same image. Yet no relationship between the two images is captured at this stage.
+
+Then, the two resulting token sets $F^1, F^2$ are fed into the two decoder transformers, which now have to reason over both learned image representations and implicitly find the correspondences between them. The decoder transformers in each branch perform self-attention as well, but for the reason above, the two decoders also have to exchange information through cross-attention, which means the tokens of one image attend to the tokens of the other image as well. This is where the decoders infer how the two views relate geometrically. It is important to state that, as opposed to the encoder blocks, the decoders do not share weights, although they are initialized the same.\footnote{As in the official code: \url{https://github.com/naver/dust3r}.\label{fn:code}} The reason is that they have to learn different jobs: in DUSt3R, everything is expressed in the first view's camera coordinates, so decoder 2 has to learn the implicit relative pose as well.
+
+An important design decision of DUSt3R is to reuse the CroCo~\cite{weinzaepfel2022croco,weinzaepfel2023crocov2} setup (a shared encoder and a decoder with cross-attention between the two views) and to start from CroCo's pretrained weights for its encoder and both decoders. The task in CroCo is cross-view completion. Most of the first view is masked out (around 90\%), and the network has to reconstruct it while seeing the other view in full, so it needs no labels and works in a self-supervised manner. To fill in the hidden parts of the first view, the network has to understand how the two views relate geometrically, and that is exactly the skill DUSt3R needs and uses.
+
+After those blocks come two DPT~\cite{ranftl2021dpt} heads that operate densely on the decoder outputs and give a pointmap $X^{v,1}$ and a confidence map $C^{v,1}$ per image $v \in \{1,2\}$. Both pointmaps are expressed in the first view's coordinate frame and are regressed only up to an unknown scale factor.
+
+The training starts by computing the ground-truth (GT) pointmaps $\bar{X}^{v,1}$ from each dataset's depth, intrinsics and poses, and expressing them in camera 1's frame. Since the loss can only be calculated where the GT actually exists, it is computed only on the valid pixels $\mathcal{D}^v$. The main objective is the per-pixel 3D Euclidean distance, as shown in \cref{eq:regr}:
+\begin{equation}
+  \ell_{\text{regr}}(v,i) = \Big\| \frac{1}{z} X^{v,1}_i - \frac{1}{\bar{z}} \bar{X}^{v,1}_i \Big\|, \quad i \in \mathcal{D}^v.
+  \label{eq:regr}
+\end{equation}
+Prediction and GT are each first divided by their own scale $z$ (and $\bar{z}$), which is calculated in \cref{eq:norm} as the mean distance of all valid points to the origin:
+\begin{equation}
+  z = \frac{1}{|\mathcal{D}^1| + |\mathcal{D}^2|} \sum_{v \in \{1,2\}} \sum_{i \in \mathcal{D}^v} \big\| X^{v,1}_i \big\|.
+  \label{eq:norm}
+\end{equation}
+One cannot distinguish a room from a miniature model of it from images alone, so even though the network gets the geometry and shape right, the scale remains ambiguous, which is the reason for the above normalization to make the regression well defined.
+
+Besides pointmaps, the network yields a confidence $C > 1$ for each pixel, telling how sure it is about the predicted points. One caveat of doing plain regression is that whenever the network confronts hard pixels, such as glass, sky or translucent surfaces, their noisy errors dominate training. A naive fix would be to weight the error by a confidence score $C$, but this gives the network the opportunity to cheat and set $C$ to its minimum everywhere, which makes it useless. Instead, the authors propose adding a $-\alpha \log C$ reward to the term:
+\begin{equation}
+  \mathcal{L}_{\text{conf}} = \sum_{v \in \{1,2\}} \sum_{i \in \mathcal{D}^v} C^{v,1}_i \, \ell_{\text{regr}}(v,i) - \alpha \log C^{v,1}_i.
+  \label{eq:conf}
+\end{equation}
+This way, high confidence pays off only where the error is small. Setting the derivative to zero gives $C^* = \alpha / \ell_{\text{regr}}$, \ie, the confidence becomes \emph{inversely} proportional to the error.
+
+One question that still needs to be answered is how multi-view 3D reconstruction works if DUSt3R only processes one pair at a time. The authors first build a graph of pairs $\mathcal{E}$, either by considering all pairs or a sliding window of neighbors, and run DUSt3R on each of them. Since each pair comes out in its own frame, the predictions do not agree with each other. To fix this, DUSt3R performs a global alignment step, with the goal of optimizing one unified world pointmap $\chi$ plus a pose $P_e$ and a scale $\sigma_e$ for each pair $e$. It minimizes the 3D distance between the world pointmap and each pair's moved and scaled points $X^{v,e}$, weighted by confidence:
+\begin{equation}
+  \chi^* = \operatorname*{arg\,min}_{\chi, P, \sigma} \sum_{e \in \mathcal{E}} \sum_{v \in e} \sum_{i=1}^{HW} C^{v,e}_i \big\| \chi^v_i - \sigma_e P_e X^{v,e}_i \big\|.
+  \label{eq:ga}
+\end{equation}
+In this process, the product of all scales is fixed to 1 as a constraint ($\prod_e \sigma_e = 1$), which is required to prevent everything from collapsing to zero. It is solved with plain gradient descent (Adam~\cite{kingma2015adam}, about 300 steps\textsuperscript{\ref{fn:code}}), with no keypoints and no reprojection error, unlike conventional bundle adjustment~\cite{triggs2000bundle}. The result is one shared frame for all images. From the resulting pointmap, everything else, such as depth, focal length, camera poses and matches, is then simply read off, and most of these already work for a single pair without any alignment. Depth is the $z$ coordinate of each point, and the focal length comes from a robust fit, since every pixel and its 3D point have to line up through the camera. Point matching is done by a mutual nearest neighbor search in 3D: since both pointmaps of a pair live in the same frame, two pixels match if their 3D points are each other's nearest neighbors. The relative pose between two cameras follows from Procrustes alignment or PnP-RANSAC~\cite{fischler1981ransac}.

@@ -1,0 +1,24 @@
+# whitelist: ignore everything, then allow the showcase files
+*
+!*/
+!/README.md
+!/.gitignore
+!/.gitmodules
+!report/main.tex
+!report/main.pdf
+!report/main.bib
+!report/main.bbl
+!report/preamble.tex
+!report/cvpr.sty
+!report/ieeenat_fullname.bst
+!report/sec/*.tex
+!report/figures/*
+!report/figures/src/pipeline.tex
+!media/**
+!experiments/*.py
+!experiments/*.sh
+!experiments/requirements.txt
+!experiments/results/*
+**/.DS_Store
+/demo-example-project/
+/report/README.md

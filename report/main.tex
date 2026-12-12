@@ -1,0 +1,54 @@
+% !TEX program = pdflatex
+% !BIB program = bibtex
+% 3D ML Seminar report on DUSt3R (WS 2026/27)
+% Based on the CVPR 2026 author kit: https://github.com/cvpr-org/author-kit
+
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+%%%%%%%%% MODE
+% Named authors, with page numbers, no review ruler / "CONFIDENTIAL" header.
+% Course reports are not blind-reviewed.
+\usepackage[pagenumbers]{cvpr}
+% \usepackage{cvpr}          % camera-ready style, no page numbers
+% \usepackage[review]{cvpr}  % blind-review style with ruler (do not use)
+
+% Import additional packages in the preamble file, before hyperref
+\input{preamble}
+
+% hyperref must be loaded LAST. Do not move this line into preamble.tex.
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+%%%%%%%%% SEMINAR IDENTIFIERS
+\def\confName{3D ML Seminar}
+\def\confYear{WS 2026/27}
+
+%%%%%%%%% TITLE
+\title{Report on \emph{DUSt3R: Geometric 3D Vision Made Easy}}
+
+%%%%%%%%% AUTHOR
+\author{Pouya Shekarchizadeh Esfahani\\
+Technical University of Munich\\
+{\tt\small Pouya.Esfahani@tum.de}}
+
+\begin{document}
+\maketitle
+
+\input{sec/0_abstract}
+\input{sec/1_intro}
+\input{sec/2_related}
+\input{sec/3_method}
+\input{sec/4_experiments}
+\input{sec/5_analysis}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+
+% Optional appendix. Continues after the references in the same PDF.
+\appendix
+\input{sec/A_appendix}
+
+\end{document}

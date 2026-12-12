@@ -1,0 +1,35 @@
+\section{Critical Analysis}
+\label{sec:analysis}
+
+\subsection{Strengths}
+\label{sec:strengths}
+The main upside of outputting rich pointmaps is that many downstream tasks become possible by simply reading off depth, pose, matches and focal length from the same output, whereas classical pipelines need a separate step for each of them. So these tasks become different read-offs of one representation rather than separate problems.
+
+Another advantage of DUSt3R is that it does not require any camera intrinsics or poses as input, whereas learning-based MVS methods such as MVSNet~\cite{yao2018mvsnet} depend on known poses. All one has to prepare are the RGB images themselves. In my experiments, the intrinsics were even recovered from the output: the estimated focal length was 381\,px, against 385\,px from the image metadata (EXIF data).
+
+A further strength showed up in my sparse-view sweep, where the input images overlap only a little: COLMAP could not register any view with 4 or fewer images, while DUSt3R registered all views down to 2. Classical pipelines need enough keypoint matches to triangulate, whereas DUSt3R regresses the geometry directly and can fall back on priors learned from its massive training set.
+
+Furthermore, in my test, a pair without overlap got a median confidence of 1.5 (with 1 being the minimum possible value), while a related pair got 11.7. The confidence is principled by derivation, since its optimum $C^* = \alpha/\ell_{\text{regr}}$ is inversely proportional to the error, and this test shows that it is also useful in practice and can flag image pairs that do not show the same scene or object.
+
+\subsection{Limitations}
+\label{sec:limitations}
+Unlike many papers, DUSt3R has no dedicated limitations section, and the paper acknowledges only one limitation: on DTU, DUSt3R does not reach the accuracy of the best specialized methods and is about $5.9\times$ worse than GeoMVSNet.
+
+Since the network works only with pairs, the cost of processing all pairs grows quadratically with the number of views. As explained in \cref{sec:method}, a global alignment is needed to fuse all the pairs at the end, and in my experiments (see \cref{sec:app-results}) on 26 views, DUSt3R took about 320\,s on a laptop GPU, with 195\,s of it being global alignment alone, compared to about 5\,s for a COLMAP run on the same views. Another weakness of DUSt3R is that it always outputs some geometry, even for unrelated images. Although this is a limitation of a regression network by design, the authors define no threshold or rejection step for such situations. Paul \etal~\cite{paul2026onescene} suggest failure-aware classical checks such as COLMAP, which refuses to reconstruct such inputs, for this problem.
+
+One of the methodological weaknesses of the paper is that CO3D was partially included in the training data, but the experiment results were presented as zero-shot in the main text, and the overlap was only mentioned in the appendix. Also, the ablation studies could be more extensive. For example, there are only three variants: the effect of CroCo is not examined on the 512 model, and the DPT head is added together with an extra training stage, so its full effect is not clear. In none of the experiments are variances or seeds reported, which could have been helpful. In my experiments, the chair accuracy varied by only $\pm$0.01\,cm over 5 evaluation seeds. So the variances may be small, but the paper does not show it.
+
+\subsection{Comparison with Related Work}
+\label{sec:comparison}
+One of the works that builds on top of DUSt3R is MASt3R~\cite{leroy2024mast3r}. It keeps the pairwise design but adds a matching head that outputs dense per-pixel features, which help it improve the imprecise matches. It uses a fast reciprocal matching in feature space instead of relying on nearest neighbors between regressed 3D points. However, MASt3R still processes images in pairs, so the scaling problem from \cref{sec:limitations} remains. Fast3R~\cite{yang2025fast3r} and VGGT~\cite{wang2025vggt} remove this bottleneck by processing all views in a single forward pass. VGGT also predicts cameras, depth, pointmaps and point tracks directly, in a second. Since DUSt3R expresses everything in the frame of its first input, the results are asymmetrical and depend on which image was input 1. $\pi^3$~\cite{wang2025pi3} removes the reference frame entirely and introduces a permutation-equivariant architecture. Among more recent successors, Déjà View~\cite{burzio2026dejaview} from NVIDIA is worth mentioning: it uses a single looped transformer block and achieves results competitive with VGGT with 1/10 of its parameters. All these successors keep DUSt3R's core idea of regressing pointmaps directly, and mainly change how the views are combined.
+
+\subsection{What I Would Improve}
+\label{sec:improve}
+\noindent\textbf{The multi-view pose evaluation.}
+With the aim of reporting concrete variances, I would rerun that experiment with several random 10-frame samples and report the standard deviation. On CO3D, global alignment gets 76.7 and PnP gets 77.2~\cite[Tab.~2]{wang2024dust3r}. Without variance, one cannot tell whether that 0.5 difference is real or just sampling noise.
+
+\noindent\textbf{A rejection step for unrelated inputs.}
+Regarding the mentioned problem of DUSt3R outputting a pointmap even for unrelated views, in my experiments the resulting confidence maps gave helpful hints that can be used as a test. I would run DUSt3R on many related and many unrelated pairs, look at how the median confidences are distributed, and then choose a threshold from that. This could potentially fix the ``no threshold'' weakness from \cref{sec:limitations}.
+
+\noindent\textbf{Combining DUSt3R and COLMAP.}
+In my experiments, COLMAP turned out to be much more precise in settings where it could work and register the views (0.1$^\circ$ vs 2.0$^\circ$ rotation error at 12 views). But the issue was that COLMAP could not work when there were too few views or the baseline was large. So an idea (similar in spirit to VGGT with BA refinement~\cite{wang2025vggt}) would be to use DUSt3R's poses and matches as the starting point for COLMAP's bundle adjustment, to get the best traits of both methods.
